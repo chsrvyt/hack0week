@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Quiz</title>
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+.quiz-box{
+background:white;
+width:400px;
+margin:80px auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+button{
+padding:10px 15px;
+margin:10px;
+cursor:pointer;
+}
+
+.correct{background:lightgreen;}
+.wrong{background:#ff6b6b;}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+<h2 id="question">Question</h2>
+
+<div id="answers"></div>
+
+<p id="score"></p>
+
+<button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+
+const quiz = [
+{
+question:"What does HTML stand for?",
+answers:["Hyper Text Markup Language","Home Tool Markup Language","Hyperlinks and Text Markup Language","High Text Machine Language"],
+correct:0
+},
+{
+question:"Which tag creates a hyperlink?",
+answers:["<a>","<link>","<href>","<url>"],
+correct:0
+},
+{
+question:"Which language is used for styling web pages?",
+answers:["HTML","CSS","Python","C"],
+correct:1
+}
+];
+
+let current=0;
+let score=0;
+
+function loadQuestion(){
+
+let q=quiz[current];
+document.getElementById("question").innerText=q.question;
+
+let answersDiv=document.getElementById("answers");
+answersDiv.innerHTML="";
+
+q.answers.forEach((ans,index)=>{
+let btn=document.createElement("button");
+btn.innerText=ans;
+
+btn.onclick=function(){
+if(index===q.correct){
+btn.classList.add("correct");
+score++;
+}else{
+btn.classList.add("wrong");
+}
+}
+
+answersDiv.appendChild(btn);
+answersDiv.appendChild(document.createElement("br"));
+});
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current<quiz.length){
+loadQuestion();
+}else{
+document.querySelector(".quiz-box").innerHTML=
+"<h2>Quiz Finished</h2><p>Your Score: "+score+"</p>";
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
